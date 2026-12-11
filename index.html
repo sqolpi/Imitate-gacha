@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>界隈曲ガチャ（仮）</title>
+<meta name="claude:search" content="界隈曲ガチャ。ボタンを押すと界隈曲のカードが1枚出る無料のガチャの試作版です。再生回数が多い曲ほどレアで、金枠・ダイヤモンド枠・ルビー枠があります。図鑑で集めた曲を確認できます。YouTuberガチャ風の非公式ファン作品です。">
+<style>
+:root{--bg:#f6f5f2;--card:#ffffff;--text:#1d1d1f;--sub:#6b6b70;--line:#d9d7d0;--accent:#3b4cca}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15161a;--card:#202228;--text:#f0f0f2;--sub:#9a9aa3;--line:#3a3c44;--accent:#8e9bff}}
+:root[data-theme="dark"]{--bg:#15161a;--card:#202228;--text:#f0f0f2;--sub:#9a9aa3;--line:#3a3c44;--accent:#8e9bff}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--sub);font-size:13px;margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:15px;cursor:pointer}
+.tabs button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.acts{display:flex;gap:10px;margin-bottom:18px}
+.acts button{flex:1;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}
+.acts button.alt{background:var(--card);color:var(--accent);border:2px solid var(--accent)}
+.acts button:disabled{opacity:.5}
+.stage{min-height:120px}
+.pack{text-align:center;font-size:48px;padding:30px 0;animation:shake .7s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grid.one{grid-template-columns:minmax(0,260px);justify-content:center}
+.card{position:relative;border-radius:14px;padding:5px;animation:pop .4s both}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.card .in{background:var(--card);border-radius:10px;padding:12px 10px;height:100%;display:flex;flex-direction:column;gap:4px;min-height:150px}
+.card.normal{background:var(--line)}
+.card.gold{background:linear-gradient(135deg,#f7d96b,#b8860b,#ffe9a0,#b8860b)}
+.card.diamond{background:linear-gradient(135deg,#b8f0ff,#5aa9ff,#e6fbff,#7fd0ff);box-shadow:0 0 14px #5aa9ff88}
+.card.ruby{background:linear-gradient(135deg,#ff6b81,#b0002a,#ffb3c0,#d4143f);box-shadow:0 0 18px #d4143faa}
+.badge{align-self:flex-start;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;color:#fff}
+.normal .badge{background:#8a8a90}.gold .badge{background:#a67900}.diamond .badge{background:#1f78d1}.ruby .badge{background:#c0143c}
+.t{font-weight:700;font-size:15px;word-break:break-all}
+.a{font-size:12px;color:var(--sub)}
+.v{font-size:12px;margin-top:auto}
+.lk{font-size:12px}
+.lk a{color:var(--accent);margin-right:8px}
+.dummy{color:var(--sub);font-size:11px}
+.new{position:absolute;top:-6px;right:-4px;background:#e53935;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.cnt{position:absolute;bottom:8px;right:10px;font-size:11px;color:var(--sub)}
+.unk .in{opacity:.5;align-items:center;justify-content:center;font-size:28px}
+.stat{font-size:13px;color:var(--sub);margin-bottom:12px}
+.rates{font-size:12px;color:var(--sub);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.rates table{border-collapse:collapse;margin-top:6px}
+.rates td,.rates th{padding:2px 12px 2px 0;text-align:left;font-weight:400}
+.reset{margin-top:16px;background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer}
+.pt{font-size:15px;margin-bottom:10px}.pt b{font-size:22px;color:var(--accent)}
+.gl{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row .nm{flex:1;min-width:0}.row .nm b{font-size:15px}.row .nm span{display:block;font-size:12px;color:var(--sub)}
+.row button{border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.row button:disabled{opacity:.4;cursor:default}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.chip.n{border-color:#e53935}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>界隈曲ガチャ（仮）</h1>
+<p class="sub">非公式の試作版です。「全て歌詞の所為です。」の曲のうち、28曲だけが入っています。</p>
+
+<div class="tabs">
+<button id="tg" class="on">ガチャ</button>
+<button id="tz">図鑑</button>
+</div>
+
+<section id="pg">
+<div class="pt">所持ポイント <b id="pts">0</b> pt</div>
+<div class="gl" id="menu"></div>
+<div class="stage" id="stage"></div>
+</section>
+
+<section id="pz" class="hide">
+<div class="stat" id="stat"></div>
+<div class="grid" id="zgrid"></div>
+<button class="reset" id="rs">記録を消す</button>
+</section>
+
+<div class="rates">
+<b>枠・排出率・もらえるポイント</b>
+<table>
+<tr><th>ルビー枠</th><td>100万再生以上</td><td>1%</td><td>+150pt</td></tr>
+<tr><th>ダイヤモンド枠</th><td>10万再生以上</td><td>5%</td><td>+30pt</td></tr>
+<tr><th>金枠</th><td>1万再生以上</td><td>20%</td><td>+8pt</td></tr>
+<tr><th>通常枠</th><td>1万再生未満</td><td>74%</td><td>+2pt</td></tr>
+</table>
+<p>曲データは「全て歌詞の所為です。」の公式APIから取得した実際の値です（試作版のため、全15,010曲のうち最初の1ページ分・削除済みを除く28曲のみ）。</p>
+</div>
+</main>
+
+<script>
+// 曲データ：「全て歌詞の所為です。」公式APIの1ページ目（削除済みを除く28曲）。[id,タイトル,作者,URL,再生回数]
+var SONGS=[
+[5, ".", "全てあなたの所為です。", "https://youtu.be/BYJEXJlHz4U", 13625233],
+[6, "..", "全てあなたの所為です。", "https://youtu.be/7CUpc5K1li4", 5402489],
+[16, "エヌ", "全てあなたの所為です。", "https://youtu.be/FzYyDPS4cEU", 2383998],
+[4, "◘", "全てあなたの所為です。", "https://youtu.be/9Ray9iBnP0w", 2024380],
+[14, "名の無い星が空に堕ちたら", "全てあなたの所為です。", "https://youtu.be/WwLGhg0uL9g", 1632405],
+[13, "表/裏", "全てあなたの所為です。", "https://youtu.be/7OEOF6mCzIU", 1603229],
+[11, "...", "全てあなたの所為です。", "https://youtu.be/5ElUbVXCk0I", 1576403],
+[7, "教育", "全てあなたの所為です。", "https://youtu.be/nNeOqvtS39c", 1459609],
+[18, "K²", "全てあなたの所為です。", "https://youtu.be/hVLwitk9dc4", 1161186],
+[9, "アブジェ", "全てあなたの所為です。", "https://youtu.be/ORz2SsyIGgk", 1046782],
+[10, "アブジェ (CXXXII Ver.)", "全てあなたの所為です。", "https://youtu.be/T0iByPwQq30", 330350],
+[8, "教育 (CXXXII Ver.)", "全てあなたの所為です。", "https://youtu.be/pVOLP4-4gHg", 236047],
+[30, "30", "全て十五の所為です。", "https://youtu.be/dF4bvmjtY6I", 76762],
+[15, "15", "全て十五の所為です。", "https://youtu.be/HM-da4D2Hh4", 65556],
+[45, "45", "全て十五の所為です。", "https://youtu.be/RbU4BhTpBPc", 50375],
+[34, "DSC_0004.AVI", "全てわれわれの所為です。", "https://youtu.be/5ljtiYNZCTs", 13666],
+[52, "乱舞", "全て虞美の所為です。", "https://youtu.be/LbkK1neiDw8", 11330],
+[17, "17", "全て遺言の所為です。", "https://youtu.be/-uAmSyDs9eM", 5964],
+[12, "12", "全て事象の所為です。", "https://youtu.be/JmOwRitiD7M", 5738],
+[49, "一瞬", "全て日和の所為です。", "https://youtu.be/DSI8bMsqWc4", 3415],
+[56, "056", "DevTheFox", "https://youtu.be/9qn6tjUFMSs", 3066],
+[47, "走馬燈", "全てみんなの所為です。", "https://youtu.be/MZCegyUXVDg", 2980],
+[53, "形声", "全て日和の所為です。", "https://youtu.be/UC64etYzTaU", 2687],
+[51, "咲蕾", "全て日和の所為です。", "https://youtu.be/0FFULsIqCLo", 2034],
+[50, "ルーメ", "全て日和の所為です。", "https://youtu.be/2f8HcMSE0fs", 1862],
+[48, "ハルジオン", "全て日和の所為です。", "https://youtu.be/facjniKCRPg", 1587],
+[33, "No.33×", "全てあの日の所為です。", "https://youtu.be/3fidpUSnIsQ", 1359],
+[40, "#40", "錆びた躰を削いで。", "https://soundcloud.com/brvpsmqbvc5u/40a", 0]
+].map(function(a){return{id:a[0],title:a[1],author:a[2],yt:a[3],views:a[4]};});
+var TIERS=[
+{k:"ruby",name:"ルビー枠",min:1000000,w:1},
+{k:"diamond",name:"ダイヤモンド枠",min:100000,w:5},
+{k:"gold",name:"金枠",min:10000,w:20},
+{k:"normal",name:"通常枠",min:0,w:74}
+];
+function tierOf(v){for(var i=0;i<TIERS.length;i++){if(v>=TIERS[i].min)return TIERS[i];}return TIERS[3];}
+SONGS.forEach(function(s){s.tier=tierOf(s.views);});
+
+var KEY="kaiwaiGachaV1";
+var save={owned:{},draws:0,pts:0};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.owned){save=o;if(typeof save.pts!=="number")save.pts=0;}}}catch(e){}}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+load();
+
+var PTS={ruby:150,diamond:30,gold:8,normal:2};
+var GACHAS=[
+{n:"1回ガチャ",d:"無料・何回でも",c:0,k:1},
+{n:"10連ガチャ",d:"無料・何回でも",c:0,k:10},
+{n:"100連ガチャ",d:"300pt消費・平均して黒字",c:300,k:100},
+{n:"未入手限定",d:"持っていない曲だけが出る",c:15,k:1,un:true},
+{n:"金枠以上限定",d:"通常枠が出ない",c:30,k:1,max:2},
+{n:"ダイヤ枠以上限定",d:"金枠・通常枠が出ない",c:60,k:1,max:1},
+{n:"ルビー枠限定",d:"ルビー枠の曲だけ",c:200,k:1,max:0},
+{n:"通常枠限定",d:"通常枠の曲だけ",c:2,k:1,min:3}
+];
+function tidx(s){return TIERS.indexOf(s.tier);}
+function poolOf(g){
+  return SONGS.filter(function(s){
+    var i=tidx(s);
+    if(g.un&&save.owned[s.id])return false;
+    if(g.max!==undefined&&i>g.max)return false;
+    if(g.min!==undefined&&i<g.min)return false;
+    return true;
+  });
+}
+function pick(pool){
+  var avail=TIERS.filter(function(t){return pool.some(function(s){return s.tier===t;});});
+  var total=avail.reduce(function(a,t){return a+t.w;},0);
+  var r=Math.random()*total,t=avail[avail.length-1];
+  for(var i=0;i<avail.length;i++){r-=avail[i].w;if(r<0){t=avail[i];break;}}
+  var p=pool.filter(function(s){return s.tier===t;});
+  return p[Math.floor(Math.random()*p.length)];
+}
+function fmt(n){return n.toLocaleString("ja-JP");}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function cardHtml(s,isNew,count,delay){
+  var yl=s.yt.indexOf("youtu")>-1?"YouTube":(s.yt.indexOf("soundcloud")>-1?"SoundCloud":"視聴");
+  return '<div class="card '+s.tier.k+'" style="animation-delay:'+(delay||0)+'ms">'+
+    (isNew?'<span class="new">NEW</span>':'')+
+    '<div class="in"><span class="badge">'+s.tier.name+'</span>'+
+    '<div class="t">'+esc(s.title)+'</div><div class="a">'+esc(s.author)+'</div>'+
+    '<div class="v">'+fmt(s.views)+' 再生'+''+'</div>'+
+    '<div class="lk"><a href="'+s.yt+'" target="_blank" rel="noopener">'+yl+'</a>'+
+    '<a href="https://lyrics.imicomweb.com/songs/'+s.id+'/" target="_blank" rel="noopener">曲情報</a></div>'+
+    (count>1?'<span class="cnt">×'+count+'</span>':'')+
+    '</div></div>';
+}
+
+var busy=false;
+function renderMenu(){
+  document.getElementById("pts").textContent=fmt(save.pts);
+  document.getElementById("menu").innerHTML=GACHAS.map(function(g,i){
+    var empty=poolOf(g).length===0;
+    var lab=empty?"対象なし":(g.c?g.c+"pt":"無料");
+    return '<div class="row"><div class="nm"><b>'+g.n+'</b><span>'+g.d+'</span></div>'+
+      '<button data-i="'+i+'"'+((busy||empty||save.pts<g.c)?' disabled':'')+'>'+lab+'</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#menu button"),function(b){
+    b.onclick=function(){draw(+b.dataset.i);};
+  });
+}
+function draw(gi){
+  var g=GACHAS[gi];
+  if(busy||save.pts<g.c||poolOf(g).length===0)return;
+  busy=true;save.pts-=g.c;renderMenu();
+  var st=document.getElementById("stage");
+  st.innerHTML='<div class="pack">🎁</div>';
+  setTimeout(function(){
+    var res=[],gain=0,newN=0;
+    for(var i=0;i<g.k;i++){
+      var pool=poolOf(g);
+      if(!pool.length)break;
+      var s=pick(pool);
+      var isNew=!save.owned[s.id];
+      save.owned[s.id]=(save.owned[s.id]||0)+1;
+      save.draws++;gain+=PTS[s.tier.k];if(isNew)newN++;
+      res.push({s:s,n:isNew});
+    }
+    save.pts+=gain;store();
+    var html='<div class="sum">'+g.n+'の結果：新規 '+newN+' 曲 ／ ポイント +'+gain+(g.c?'（消費 '+g.c+'）':'')+'</div>';
+    if(g.k<=10){
+      html+='<div class="grid'+(g.k===1?' one':'')+'">'+res.map(function(r,i){return cardHtml(r.s,r.n,save.owned[r.s.id],i*90);}).join("")+'</div>';
+    }else{
+      var rare=res.filter(function(r){return r.s.tier.k!=="normal";}).sort(function(a,b){return b.s.views-a.s.views;});
+      var seen={};
+      html+='<div class="grid">'+rare.map(function(r,i){
+        if(seen[r.s.id])return"";seen[r.s.id]=1;
+        return cardHtml(r.s,r.n,save.owned[r.s.id],Math.min(i,20)*50);
+      }).join("")+'</div>';
+      var cnt={},nw={};
+      res.forEach(function(r){if(r.s.tier.k==="normal"){cnt[r.s.id]=(cnt[r.s.id]||0)+1;if(r.n)nw[r.s.id]=1;}});
+      html+='<div class="chips">'+Object.keys(cnt).map(function(id){
+        var s=SONGS.filter(function(x){return x.id==id;})[0];
+        return '<span class="chip'+(nw[id]?' n':'')+'">'+esc(s.title)+(cnt[id]>1?' ×'+cnt[id]:'')+'</span>';
+      }).join("")+'</div>';
+    }
+    st.innerHTML=html;
+    busy=false;renderMenu();
+  },750);
+}
+
+function renderZukan(){
+  var have=SONGS.filter(function(s){return save.owned[s.id];}).length;
+  document.getElementById("stat").textContent="集めた曲："+have+" / "+SONGS.length+"　累計"+save.draws+"回　所持 "+save.pts+"pt";
+  var order=SONGS.slice().sort(function(a,b){return b.views-a.views;});
+  document.getElementById("zgrid").innerHTML=order.map(function(s){
+    if(save.owned[s.id])return cardHtml(s,false,save.owned[s.id],0);
+    return '<div class="card unk normal"><div class="in">？</div></div>';
+  }).join("");
+}
+function tab(z){
+  if(!z)renderMenu();
+  document.getElementById("pg").classList.toggle("hide",z);
+  document.getElementById("pz").classList.toggle("hide",!z);
+  document.getElementById("tg").classList.toggle("on",!z);
+  document.getElementById("tz").classList.toggle("on",z);
+  if(z)renderZukan();
+}
+document.getElementById("tg").onclick=function(){tab(false);};
+document.getElementById("tz").onclick=function(){tab(true);};
+document.getElementById("rs").onclick=function(){
+  if(document.getElementById("rs").dataset.arm==="1"){
+    save={owned:{},draws:0,pts:0};store();renderZukan();renderMenu();
+    document.getElementById("rs").textContent="記録を消す";document.getElementById("rs").dataset.arm="0";
+  }else{
+    document.getElementById("rs").textContent="もう一度押すと消えます";document.getElementById("rs").dataset.arm="1";
+  }
+};
+renderMenu();
+</script>
+</body>
+</html>
