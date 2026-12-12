@@ -95,12 +95,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <button class="b alt" data-go="zukan">図鑑を見る</button>
 </div>
 <div class="rates">
-<b>枠・排出率・もらえるポイント</b>
+<b>枠と排出率</b>
 <table>
-<tr><th>ルビー枠</th><td>100万再生以上</td><td>1%</td><td>+35pt</td></tr>
-<tr><th>ダイヤモンド枠</th><td>10万再生以上</td><td>5%</td><td>+17pt</td></tr>
-<tr><th>金枠</th><td>1万再生以上</td><td>20%</td><td>+5pt</td></tr>
-<tr><th>通常枠</th><td>1万再生未満</td><td>74%</td><td>+2pt</td></tr>
+<tr><th>ルビー枠</th><td>100万再生以上</td><td>1%</td></tr>
+<tr><th>ダイヤモンド枠</th><td>10万再生以上</td><td>5%</td></tr>
+<tr><th>金枠</th><td>1万再生以上</td><td>20%</td></tr>
+<tr><th>通常枠</th><td>1万再生未満</td><td>74%</td></tr>
 </table>
 </div>
 <p class="foot" id="foot"></p>
@@ -112,8 +112,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="pt">所持ポイント <b id="pts2">0</b> pt</div>
 <div class="gl" id="menu"></div>
 <div class="sec"><h2>枠固定ガチャ</h2>
-<select class="inp" id="fsel"></select>
-<div class="fb"><button class="b" id="f1"></button><button class="b" id="f10"></button></div>
+<button class="b hide" id="fun" style="width:100%"></button>
+<div id="fbox"><select class="inp" id="fsel"></select>
+<div class="fb"><button class="b" id="f1"></button><button class="b" id="f10"></button></div></div>
 <p class="sub" id="fnote"></p></div>
 </section>
 
@@ -164,14 +165,14 @@ var SORTED=SONGS.slice().sort(function(a,b){return b.views-a.views;});
 var BYID={};SONGS.forEach(function(s){BYID[s.id]=s;});
 var PTS={ruby:35,diamond:17,gold:5,normal:2};
 var FRAMES=[[1,"DSC_"],[2,".[short]"],[3,"..[short]"],[4,"◘"],[5,"1"],[6,"2"],[7,"教育"],[8,"教育 (CXXXII Ver.)"],[9,"アブジェ"],[10,"アブジェ (CXXXII Ver.)"],[11,"3"],[13,"表/裏"],[14,"名の無い星が空に堕ちたら"],[16,"エヌ"],[18,"K²"],[20,"無題です。"],[87,"鵺"],[166,"天秤にかけて"],[636,"4"]];
-var UNLOCK={ruby:400,diamond:150,gold:60,normal:20};
+var UNLOCK={ruby:4000,diamond:1500,gold:600,normal:200};
 var FG={};
 function getFG(id,k){var key=id+"_"+k;if(!FG[key]){FG[key]={n:fname(id)+" "+k+"連",c:k===1?5:40,k:k,fr:id};}return FG[key];}
 function fname(id){return FRAMES.filter(function(f){return f[0]===id;})[0][1]+"枠";}
 var GACHAS=[
 {n:"1回ガチャ",d:"無料・何回でも",c:0,k:1},
-{n:"10連ガチャ",d:"無料・何回でも",c:0,k:10},
-{n:"100連ガチャ",d:"300pt消費・平均で350〜400pt戻る",c:300,k:100},
+{n:"10連ガチャ",d:"解放後は無料・何回でも",c:0,k:10,lock:"u10",uc:100,ud:"100ptで解放すると以降は無料"},
+{n:"100連ガチャ",d:"300pt消費",c:300,k:100},
 {n:"未入手限定",d:"持っていない曲だけが出る",c:5,k:1,un:true},
 {n:"金枠以上限定",d:"通常枠が出ない",c:12,k:1,max:2},
 {n:"ダイヤ枠以上限定",d:"金枠・通常枠が出ない",c:30,k:1,max:1},
@@ -180,7 +181,7 @@ var GACHAS=[
 ];
 
 var KEY="kaiwaiGachaV1";
-var save={owned:{},draws:0,pts:0};
+var save={owned:{},draws:0,pts:0,u10:false,ufr:false};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.owned){save=o;if(typeof save.pts!=="number")save.pts=0;}}}catch(e){}
 function renderRib(){
   var own=0;SONGS.forEach(function(s){if(save.owned[s.id])own++;});
@@ -272,12 +273,12 @@ function costLabel(g){return g.c?g.c+"pt":"無料";}
 function renderMenu(){
   $("pts2").textContent=fmt(save.pts);
   $("menu").innerHTML=GACHAS.map(function(g,i){
-    var empty=!hasPool(g);
-    return '<div class="row"><div class="nm"><b>'+g.n+'</b><span>'+g.d+'</span></div>'+
-      '<button data-i="'+i+'"'+((empty||save.pts<g.c)?' disabled':'')+'>'+(empty?"対象なし":costLabel(g))+'</button></div>';
+    var empty=!hasPool(g),lk=g.lock&&!save[g.lock],c=lk?g.uc:g.c;
+    return '<div class="row"><div class="nm"><b>'+g.n+'</b><span>'+(lk?g.ud:g.d)+'</span></div>'+
+      '<button data-i="'+i+'"'+((empty||save.pts<c)?' disabled':'')+'>'+(empty?"対象なし":(lk?"解放 "+c+"pt":costLabel(g)))+'</button></div>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("#menu button"),function(b){
-    b.onclick=function(){draw(GACHAS[+b.dataset.i]);};
+    b.onclick=function(){var g=GACHAS[+b.dataset.i];if(g.lock&&!save[g.lock]){if(save.pts>=g.uc){save.pts-=g.uc;save[g.lock]=true;store();renderMenu();}return;}draw(g);};
   });
   renderFrames();
 }
@@ -290,13 +291,18 @@ function renderFrames(){
     $("f1").onclick=function(){draw(getFG(+sel.value,1));};
     $("f10").onclick=function(){draw(getFG(+sel.value,10));};
   }
+  var locked=!save.ufr;
+  $("fbox").classList.toggle("hide",locked);$("fun").classList.toggle("hide",!locked);
+  $("fun").textContent="枠固定ガチャを解放（1000pt）";$("fun").disabled=save.pts<1000;
+  $("fun").onclick=function(){if(save.pts<1000)return;save.pts-=1000;save.ufr=true;store();renderMenu();};
+  if(locked){$("fnote").textContent="解放すると、選んだ枠の曲だけを引けます。";return;}
   var id=+sel.value||FRAMES[0][0];
   [1,10].forEach(function(k){
     var g=getFG(id,k),b=$("f"+k);
     b.textContent=k+"連 "+g.c+"pt";
-    b.disabled=!(hasPool(g)&&save.pts>=g.c);
+    b.disabled=!(hasPool(g)&&save.pts>=g.c&&(k===1||save.u10));
   });
-  $("fnote").textContent=hasPool(getFG(id,1))?"選んだ枠の曲だけが出ます。":"この枠の曲データがまだありません。";
+  $("fnote").textContent=!hasPool(getFG(id,1))?"この枠の曲データがまだありません。":(save.u10?"選んだ枠の曲だけが出ます。":"選んだ枠の曲だけが出ます。10連は、10連ガチャを解放すると使えます。");
 }
 function renderAgain(){
   var g=lastG,btn=$("again");
@@ -308,6 +314,8 @@ function renderAgain(){
 function draw(gi){
   var g=gi;
   if(busy||save.pts<g.c||!hasPool(g))return;
+  if(g.lock&&!save[g.lock])return;
+  if(g.fr!==undefined&&(!save.ufr||(g.k===10&&!save.u10)))return;
   busy=true;lastG=gi;save.pts-=g.c;renderRib();
   show("result");
   $("rnav").classList.add("off");
@@ -389,7 +397,7 @@ $("zin").addEventListener("input",function(){zshown=60;renderZukan();});
 $("rs").onclick=function(){
   var r=$("rs");
   if(r.dataset.arm==="1"){
-    save={owned:{},draws:0,pts:0};store();renderZukan();
+    save={owned:{},draws:0,pts:0,u10:false,ufr:false};store();renderZukan();
     r.textContent="記録を消す";r.dataset.arm="0";
   }else{
     r.textContent="もう一度押すと消えます";r.dataset.arm="1";
