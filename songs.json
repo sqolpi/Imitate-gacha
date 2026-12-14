@@ -1,7 +1,7 @@
 {
 "updated": "2026-12-14",
 "count": 9185,
-"source": "https://lyrics.imicomweb.com/ (公式API)",
+"source": "https://lyrics.imicomweb.com/ (公式API)  取得15065曲中、条件に合う曲のみ",
 "columns": ["id","title","author","urls","views","frames"],
 "songs": [
   [4,"◘","全てあなたの所為です。",["https://youtu.be/9Ray9iBnP0w"],2024867,[5]],
