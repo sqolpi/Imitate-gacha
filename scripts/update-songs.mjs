@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const BASE = "https://lyrics.imicomweb.com/api/song/";
 // 枠固定ガチャの対象にする模倣元の曲ID
-const FRAME_IDS = new Set([1,2,3,4,5,6,7,8,9,10,11,13,14,16,18,20,87,166,636]);
+const FRAME_IDS = new Set([1,2,3,4,5,6,7,8,9,10,11,13,14,16,18,20,87,166,636,2305]);
 // 除外するカテゴリ: 総集編・予告・オフボ・カバー・ネタ動画
 const EXCLUDE_CATEGORY = new Set(["omnibus", "notice", "offv", "cover", "meme"]);
 const MIN_SONGS = 5000; // これより少なければ異常とみなし、上書きしない
