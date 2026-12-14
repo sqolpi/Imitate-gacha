@@ -1,7 +1,7 @@
 {
-"updated": "2026-12-14",
-"count": 9185,
-"source": "https://lyrics.imicomweb.com/ (公式API)",
+"updated": "2026-12-15",
+"count": 9189,
+"source": "https://lyrics.imicomweb.com/ (公式API)  取得15096曲中、条件に合う曲のみ",
 "columns": ["id","title","author","urls","views","frames"],
 "songs": [
   [4,"◘","全てあなたの所為です。",["https://youtu.be/9Ray9iBnP0w"],2024867,[5]],
@@ -2057,7 +2057,7 @@
   [4120,"一つ星の巣","全て貴ﾌ人の所為です。",["https://youtu.be/2gC6rOiD3yY"],562,[14]],
   [4122,"隕九▽縺代※縺上ｌ縺ｦ縺ゅｊ縺後→縺","全てわたしの所以です。",["https://youtu.be/ECh_wh2-ml8"],109,[]],
   [4124,"☀️［shorts］","全てあなたのお陰です。",["https://youtu.be/2rBYFN55qYs"],460,[2,5]],
-  [4125,"‎幽契","全て貴方の所為です。",["https://youtu.be/ImAt76WtK9M","https://x.com/__deaf_mutes__/status/1873752946204369053"],114288,[7]],
+  [4125,"幽契","全て貴方の所為です。",["https://youtu.be/ImAt76WtK9M","https://x.com/__deaf_mutes__/status/1873752946204369053"],114288,[7]],
   [4126,"ξ (⩌‸⩌ )ξ","全て理の所為です。",["https://youtu.be/uQfAS1uOwXs"],1998,[5]],
   [4127,"螟ｩ豸ｯ蟄､迢ｬ [short]","全て希望の所為です。",["https://youtu.be/hOxwVt3LE5o"],716,[]],
   [4129,"🫳[short]","全てあなたの使嗾です。",["https://youtu.be/2cNLlbdpjVI"],424,[2]],
@@ -4230,7 +4230,6 @@
   [8239,"N;=89=B3","全ての運命。",["https://youtu.be/Ts91NFE0ORw"],143,[]],
   [8244,"合心","あなたの所為です。・明日は来ないだろう。",["https://youtu.be/4ybzOqOaoTk"],360,[]],
   [8245,"sledovať","全て過去の所為です。",["https://youtu.be/c40p2OSMVf4"],1165,[]],
-  [8246,"虛有其表的三言兩語","Mettbowle",["https://bilibili.com/video/BV11ar4YcEyF"],0,[]],
   [8248,"追想","褪せた想いを棄てて。",["https://youtu.be/TBAyGQ9Efr8"],871,[]],
   [8249,"頭","全て御化の傑です。",["https://youtu.be/kEqWz46j330"],673,[13]],
   [8250,"全て記憶のままで wip","Hänsel",["https://youtu.be/yuurJfy3Qpo"],403,[18]],
@@ -4888,7 +4887,7 @@
   [9241,"なんとなく作り始めたら止まらなくなって徹夜で作った曲","橘",["https://youtu.be/wr2YFLEGIl0","https://x.com/tach_bana_/status/2073528551274688844"],193,[2]],
   [9244,"θ[β]","どうせあなたの所為です。",["https://youtu.be/Ptw1gEO7L5k"],752,[3]],
   [9245,"ヒトリ","YuzutoCreki",["https://youtu.be/T9yISzXpGRo"],31,[]],
-  [9246,"虛有其表的三言兩語","全てわたしの言行です。",["https://youtu.be/qoXzeKvXpgI"],158,[]],
+  [9246,"虛有其表的三言兩語","全てわたしの言行です。",["https://youtu.be/qoXzeKvXpgI","https://bilibili.com/video/BV11ar4YcEyF"],158,[]],
   [9247,"やー やっ♪  #utau #dtm #オリジナル曲 #デフォ子","うわべ",["https://youtu.be/HGl6Kc8whLE"],2392,[]],
   [9248,"❛","全て妄想です。",["https://youtu.be/OXJ4AIazK_8"],172,[4]],
   [9249,"❦❦❦","全て彼岸の所為です。",["https://youtu.be/luoPPGtFwTY"],79,[11]],
@@ -8285,7 +8284,7 @@
   [14446,"名の無いガスメータが空に堕ちたら","魔法使いシラガ",["https://youtu.be/GECBiDmAzHU"],801,[14]],
   [14447,"FARAWAY (CXXXII Ver.)","音嫋。",["https://youtu.be/eJS-50BfP3o"],555,[]],
   [14448,"Bad Apple!! Remix","自意識過剰",["https://youtu.be/7Fnhmiy05zs"],709,[]],
-  [14450,"◎◎◎◎ ≣ Ver","XBLQM",["https://youtu.be/3DBJxEJh1GE"],553,[]],
+  [14450,"◎◎◎◎ ≣ Ver","XBLQM",["https://youtu.be/3DBJxEJh1GE","https://bilibili.com/video/BV1qZx9zYEWJ"],553,[]],
   [14452,"Analogy Hakoniwa Remix","全てわたしの時です。",["https://youtu.be/XNKyNj_VnrQ"],251,[]],
   [14453,"【創作MV】無名","全て您の所為です。",["https://youtu.be/SuqRQJ_7RXE"],842,[]],
   [14454,"解体　耳コピ","試みは失敗しました。",["https://youtu.be/qz52acG4M8s"],136,[]],
@@ -9188,6 +9187,11 @@
   [15799,"­","普片",["https://youtu.be/sI4LUJJHFmg"],12,[11]],
   [15803,"縛","全てUTAUの所為です。",["https://youtu.be/GBGSbH14BlE"],0,[]],
   [15804,"君たちを享受する","全てUTAUの所為です。",["https://nicovideo.jp/watch/sm47122030"],0,[]],
-  [15806,"「鵺」酱的无法观看视频配信开始","Mettbowle",["https://bilibili.com/video/BV1KP4y1y7XS"],0,[87]]
+  [15806,"「鵺」酱的无法观看视频配信开始","Mettbowle",["https://bilibili.com/video/BV1KP4y1y7XS"],0,[87]],
+  [15815,"苯","VFZYWTQy",["https://bilibili.com/video/BV1qG1jzMEqZ"],0,[5]],
+  [15819,"「離れ〲 remix」MARETU Style? Rearr","XBLQM",["https://bilibili.com/video/BV1RdyGBBELV"],0,[]],
+  [15824,"仪器(Rearr)","Mettbowle",["https://bilibili.com/video/BV1eo4y1j7TN"],0,[]],
+  [15838,"フィレルレーヴ","全て遺却の所為です。",["https://youtu.be/SH4U2WBpXo0"],26,[]],
+  [15839,"　","全て瞳の所為です。",[],0,[]]
 ]
 }
