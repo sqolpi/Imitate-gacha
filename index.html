@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>界隈曲ガチャ</title>
+<title>すべあな界隈ガチャ</title>
 <style>
 @font-face{font-family:"GenZen";src:url("fonts/GenZenGothic.woff2") format("woff2");font-display:swap}
 :root{color-scheme:dark;--bg:#000;--card:#13151a;--text:#f2f2f4;--sub:#9a9aa3;--line:#2c2e36;--accent:#8e9bff}
@@ -69,10 +69,11 @@ button.b:disabled{opacity:.4;cursor:default}
 .ics{flex-wrap:wrap}.ic img.sq{border-radius:5px}.inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit;margin-bottom:12px}select.inp{margin-bottom:8px}.sec{margin-top:22px}.fb{display:flex;gap:8px}.fb button{flex:1}.row .ics{margin-top:6px}
 .rib{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line);max-width:720px;margin:0 auto}
 .rib button{flex:1;padding:8px 4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:14px;font-family:inherit;cursor:pointer}
-.rib .st{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;line-height:1.3;color:var(--sub);border:1px solid var(--line);border-radius:10px;padding:2px;white-space:nowrap}.rib .st b{color:var(--accent);font-size:13px}
+.rib button.st{font-family:inherit;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;line-height:1.3;color:var(--sub);border:1px solid var(--line);border-radius:10px;padding:2px;white-space:nowrap}.rib .st b{color:var(--accent);font-size:13px}
 .rib button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.achrow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--sub);margin-top:6px}.achrow.on{color:var(--text);border-color:#d4a72c}
+.hb{background:#555!important}.shr{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:7px;font-size:11px;padding:3px 8px;cursor:pointer;font-family:inherit}.ar{float:right;color:var(--sub)}.achd{background:var(--card);border:1px solid #d4a72c;border-radius:12px;padding:12px;margin-top:8px}.achd p{margin:0 0 10px;font-size:14px}
+.achrow{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--sub);margin-top:6px}.achrow.on{color:var(--text);border-color:#d4a72c}
 .foot a{color:var(--accent)}
 .foot{max-width:720px;margin:0 auto!important;padding:0 16px 32px;font-size:11px;color:var(--sub);margin-top:16px}
 </style>
@@ -82,16 +83,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <button data-go="home" data-r="home">ホーム</button>
 <button data-go="menu" data-r="menu">ガチャ</button>
 <button data-go="zukan" data-r="zukan">図鑑</button>
-<div class="st" id="rst"></div>
+<button class="st" data-go="ach" data-r="ach" id="rst"></button>
 </nav>
 <main>
 <div class="sub" id="ld">曲データを読み込み中…</div>
 
 <section id="s-home">
-<h1>界隈曲ガチャ</h1>
+<h1>すべあな界隈ガチャ</h1>
 <div class="pt">所持ポイント <b id="pts">0</b> pt</div>
 <div class="stat" id="hstat"></div>
-<div class="sec" id="ach"></div>
 <div class="big">
 <button class="b" data-go="menu">ガチャを引く</button>
 <button class="b alt" data-go="zukan">図鑑を見る</button>
@@ -109,6 +109,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <section id="s-menu" class="hide">
 <h2>ガチャを選ぶ</h2>
+<div id="shared"></div>
 <button class="b alt" data-go="search" style="width:100%;margin-bottom:12px">曲を検索して指定開放</button>
 <div class="pt">所持ポイント <b id="pts2">0</b> pt</div>
 <div class="gl" id="menu"></div>
@@ -123,6 +124,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div id="ubox"><select class="inp" id="usel"></select>
 <div class="fb"><button class="b" id="u1"></button><button class="b" id="u10"></button></div></div>
 <p class="sub" id="unote"></p></div>
+<div class="sec hide" id="hsec"><h2>削除／非公開限定ガチャ</h2>
+<button class="b hide" id="hun" style="width:100%"></button>
+<div id="hbox"><div class="gl" id="hgl"></div></div>
+<p class="sub" id="hnote"></p></div>
 </section>
 
 <section id="s-search" class="hide">
@@ -144,6 +149,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </div>
 </section>
 
+<section id="s-ach" class="hide">
+<h2>実績</h2>
+<div id="achlist"></div>
+</section>
+
 <section id="s-zukan" class="hide">
 <h2>図鑑</h2>
 <div class="stat" id="stat"></div>
@@ -160,7 +170,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <script>
 function boot(RAW,UPDATED){
 var DATA_CHECKED=UPDATED.replace(/-/g,"/");
-var SONGS=RAW.map(function(a){return{id:a[0],title:a[1],author:a[2],u:Array.isArray(a[3])?a[3]:(a[3]?[a[3]]:[]),views:a[4],fr:a[5]||[]};});
+var ALL=RAW.map(function(a){return{id:a[0],title:a[1],author:a[2],u:Array.isArray(a[3])?a[3]:(a[3]?[a[3]]:[]),views:a[4],fr:a[5]||[],h:a[6]?1:0};});
+var SONGS=ALL.filter(function(s){return!s.h;});
+var HSONGS=ALL.filter(function(s){return s.h;});
+var ALLBY={};ALL.forEach(function(s){ALLBY[s.id]=s;});
+var sharedSong=null;
 var TIERS=[
 {k:"ruby",name:"ルビー枠",min:1000000,w:1},
 {k:"diamond",name:"ダイヤモンド枠",min:100000,w:5},
@@ -168,8 +182,9 @@ var TIERS=[
 {k:"normal",name:"通常枠",min:0,w:74}
 ];
 function tierOf(v){for(var i=0;i<TIERS.length;i++){if(v>=TIERS[i].min)return TIERS[i];}return TIERS[3];}
-SONGS.forEach(function(s){s.tier=tierOf(s.views);s.q=(s.title+" "+s.author+" "+s.u.join(" ")).toLowerCase();var _m={};s.u.forEach(function(u){_m[siteOf(u)[0]]=1;});s.sites=Object.keys(_m);});
+ALL.forEach(function(s){s.tier=tierOf(s.views);s.q=(s.title+" "+s.author+" "+s.u.join(" ")).toLowerCase();var _m={};s.u.forEach(function(u){_m[siteOf(u)[0]]=1;});s.sites=Object.keys(_m);});
 var SORTED=SONGS.slice().sort(function(a,b){return b.views-a.views;});
+var SORTEDH=HSONGS.slice().sort(function(a,b){return b.views-a.views;});
 var BYID={};SONGS.forEach(function(s){BYID[s.id]=s;});
 var PTS={ruby:35,diamond:17,gold:5,normal:2};
 var FRAMES=[[1,"DSC_"],[2,".[short]"],[3,"..[short]"],[4,"◘"],[5,"1"],[6,"2"],[7,"教育"],[8,"教育 (CXXXII Ver.)"],[9,"アブジェ"],[10,"アブジェ (CXXXII Ver.)"],[11,"3"],[13,"表/裏"],[14,"名の無い星が空に堕ちたら"],[16,"エヌ"],[18,"K²"],[20,"無題です。"],[87,"鵺"],[166,"天秤にかけて"],[636,"4"],[2305,"それは、誰かの言葉"]];
@@ -191,7 +206,7 @@ var GACHAS=[
 ];
 
 var KEY="kaiwaiGachaV1";
-var save={owned:{},draws:0,pts:0,u10:false,ufr:false,uurl:false,ach:{}};
+var save={owned:{},draws:0,pts:0,u10:false,ufr:false,uurl:false,uhid:false,hidSeen:false,ach:{}};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.owned){save=o;if(typeof save.pts!=="number")save.pts=0;if(!save.ach)save.ach={};}}}catch(e){}
 function renderRib(){
   var own=0;SONGS.forEach(function(s){if(save.owned[s.id])own++;});
@@ -208,7 +223,7 @@ function tidx(s){return TIERS.indexOf(s.tier);}
 function groups(g){
   if(g.gr)return g.gr;
   var gr={ruby:[],diamond:[],gold:[],normal:[]};
-  SONGS.forEach(function(s){
+  (g.hid?HSONGS:SONGS).forEach(function(s){
     var i=tidx(s);
     if(g.un&&save.owned[s.id])return;
     if(g.max!==undefined&&i>g.max)return;
@@ -250,13 +265,13 @@ function icons(s){
   return s.u.map(function(u){var si=siteOf(u);return '<a class="ic" href="'+esc(u)+'" target="_blank" rel="noopener" title="'+si[1]+'" aria-label="'+si[1]+'">'+SVG[si[0]]+'</a>';}).join("")+
   '<a class="ic" href="https://lyrics.imicomweb.com/songs/'+s.id+'/" target="_blank" rel="noopener" title="曲の詳細（全て歌詞の所為です。）" aria-label="曲の詳細を開く">'+SVG.info+'</a>';
 }
-function cardHtml(s,isNew,count,delay){
+function cardHtml(s,isNew,count,delay,share){
   return '<div class="card '+s.tier.k+'" style="animation-delay:'+(delay||0)+'ms">'+
     (isNew?'<span class="new">NEW</span>':'')+
-    '<div class="in"><span class="badge">'+s.tier.name+'</span>'+
+    '<div class="in"><span class="badge">'+s.tier.name+'</span>'+(s.h?'<span class="badge hb">削除/非公開</span>':'')+
     '<div class="t">'+esc(s.title)+'</div><div class="a">'+esc(s.author)+'</div>'+(s.fr.length?'<div class="a">'+s.fr.map(fname).join('・')+'</div>':'')+
     '<div class="v">'+fmt(s.views)+' 再生</div>'+
-    '<div class="ics">'+icons(s)+'</div>'+
+    '<div class="ics">'+icons(s)+(share?'<button class="shr" data-sid="'+s.id+'">Xで共有</button>':'')+'</div>'+
     (count>1?'<span class="cnt">×'+count+'</span>':'')+
     '</div></div>';
 }
@@ -265,24 +280,25 @@ function cardHtml(s,isNew,count,delay){
 var busy=false,lastG=null;
 function show(name){
   renderRib();
-  var rm={home:"home",menu:"menu",search:"menu",result:"menu",zukan:"zukan"};
+  var rm={home:"home",menu:"menu",search:"menu",result:"menu",zukan:"zukan",ach:"ach"};
   Array.prototype.forEach.call(document.querySelectorAll("#rib button"),function(b){b.classList.toggle("on",b.dataset.r===rm[name]);});
-  ["home","menu","search","result","zukan"].forEach(function(n){$("s-"+n).classList.toggle("hide",n!==name);});
+  ["home","menu","search","result","zukan","ach"].forEach(function(n){$("s-"+n).classList.toggle("hide",n!==name);});
   if(name==="home")renderHome();
   if(name==="menu")renderMenu();
   if(name==="zukan")renderZukan();
   if(name==="search")renderSearch();
+  if(name==="ach")renderAch();
   window.scrollTo(0,0);
 }
 function ownedCount(){return SONGS.filter(function(s){return save.owned[s.id];}).length;}
 function renderHome(){
-  var done=save.ach&&save.ach.complete;
-  $("ach").innerHTML='<b>実績</b><div class="achrow'+(done?' on':'')+'">'+(done?'🏆 図鑑コンプリート　'+save.ach.complete+' 達成':'？？？　図鑑を100％にする')+'</div>';
   $("pts").textContent=fmt(save.pts);
   $("hstat").textContent="集めた曲："+ownedCount()+" / "+fmt(SONGS.length)+"　累計"+save.draws+"回";
   }
 function costLabel(g){return g.c?g.c+"pt":"無料";}
 function renderMenu(){
+  checkAch();store();
+  $("shared").innerHTML=sharedSong?'<div class="sec" style="margin:0 0 16px"><p class="sub">共有された曲（No.'+sharedSong.id+'）</p><div class="grid one">'+cardHtml(sharedSong,false,0,0)+'</div></div>':"";
   $("pts2").textContent=fmt(save.pts);
   $("menu").innerHTML=GACHAS.map(function(g,i){
     var empty=!hasPool(g),lk=g.lock&&!save[g.lock],rq=g.req&&!save[g.req],c=lk?g.uc:g.c;
@@ -294,6 +310,7 @@ function renderMenu(){
   });
   renderFrames();
   renderUrls();
+  renderHidden();
 }
 function renderFrames(){
   var sel=$("fsel");
@@ -345,10 +362,112 @@ function renderUrls(){
 }
 function checkAch(){
   if(!save.ach)save.ach={};
-  if(!save.ach.complete&&SONGS.length>0&&ownedCount()===SONGS.length){
-    var d=new Date();save.ach.complete=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();return true;
+  var own=ownedCount(),got=false;
+  if(SONGS.length>0&&own>=Math.ceil(SONGS.length*0.9))save.hidSeen=true;
+  if(!save.ach.complete&&SONGS.length>0&&own===SONGS.length){
+    var d=new Date();save.ach.complete=d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();got=true;
   }
-  return false;
+  return got;
+}
+var HG=[{n:"削除/非公開限定 1連",c:0,k:1,hid:true},{n:"削除/非公開限定 10連",c:0,k:10,hid:true},{n:"削除/非公開限定 100連",c:300,k:100,hid:true}];
+function renderHidden(){
+  var seen=save.hidSeen||save.uhid;
+  $("hsec").classList.toggle("hide",!seen);
+  if(!seen)return;
+  var locked=!save.uhid;
+  $("hbox").classList.toggle("hide",locked);$("hun").classList.toggle("hide",!locked);
+  $("hun").textContent="削除／非公開限定ガチャを解放（10000pt）";$("hun").disabled=save.pts<10000;
+  $("hun").onclick=function(){if(save.pts<10000)return;save.pts-=10000;save.uhid=true;store();renderMenu();};
+  $("hnote").textContent=locked?"図鑑が90％に届いた人向けのガチャです。削除済み・非公開になった曲だけが出ます。":"削除済み・非公開になった曲だけが出ます（"+HSONGS.length+"曲）。曲の詳細ページが見られないものもあります。";
+  $("hgl").innerHTML=HG.map(function(g,i){return'<div class="row"><div class="nm"><b>'+g.n+'</b></div><button data-h="'+i+'"'+(save.pts<g.c?' disabled':'')+'>'+(g.c?g.c+"pt":"無料")+'</button></div>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#hgl button"),function(b){b.onclick=function(){draw(HG[+b.dataset.h]);};});
+}
+var achOpen=false;
+function renderAch(){
+  var done=save.ach&&save.ach.complete,own=ownedCount(),cur=SONGS.length>0&&own===SONGS.length;
+  var html='<div class="achrow'+(done?' on':'')+'" id="achc">'+(done?'🏆 図鑑コンプリート　'+save.ach.complete+' 達成<span class="ar">'+(achOpen?'▲':'▼')+'</span>':'？？？　図鑑を100％にする（現在 '+own+' / '+SONGS.length+'）')+'</div>';
+  if(done&&achOpen){
+    html+='<div class="achd"><p>達成日：'+save.ach.complete+'<br>現在の図鑑：'+own+' / '+SONGS.length+'（'+(cur?'コンプリート中':'曲が追加されて、いまは未達成です')+'）</p><button class="b" id="achshare"'+(cur?'':' disabled')+'>Xで共有</button><p class="sub" style="margin:10px 0 0">'+(cur?'画像とサイトのURLを付けて共有できます。':'共有できるのは、現在も図鑑が100％のときだけです。')+'</p></div>';
+  }
+  $("achlist").innerHTML=html;
+  if(done)$("achc").onclick=function(){achOpen=!achOpen;renderAch();};
+  if($("achshare"))$("achshare").onclick=shareComplete;
+}
+
+// ---- 画像化・共有 ----
+function siteUrl(q){return location.origin+location.pathname+(q||"");}
+function dlBlob(b,name){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();}
+function withFont(fn){if(document.fonts&&document.fonts.load){document.fonts.load("bold 24px GenZen").then(fn,fn);}else fn();}
+function shareCanvas(cv,text,url,name){
+  cv.toBlob(function(b){
+    var f=null;try{f=new File([b],name,{type:"image/png"});}catch(e){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:text+"\n"+url}).catch(function(){});return;}
+    dlBlob(b,name);
+    window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url),"_blank");
+  },"image/png");
+}
+var TC={ruby:["#ff6b81","#b0002a"],diamond:["#b8f0ff","#5aa9ff"],gold:["#f7d96b","#b8860b"],normal:["#6a6c75","#3a3c44"]};
+function rr(c,x,y,w,hh,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+hh,r);c.arcTo(x+w,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function wrapLines(c,text,maxW,maxLines){
+  var lines=[],cur="",chars=Array.from(text);
+  for(var i=0;i<chars.length;i++){var t=cur+chars[i];if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=chars[i];}else cur=t;}
+  if(cur)lines.push(cur);
+  if(lines.length>maxLines){lines=lines.slice(0,maxLines);var l=lines[maxLines-1];while(l.length&&c.measureText(l+"…").width>maxW)l=l.slice(0,-1);lines[maxLines-1]=l+"…";}
+  return lines;
+}
+var CH=170;
+function drawCard(c,s,x,y,w,sc,isNew){
+  var hh=CH*sc,col=TC[s.tier.k],g=c.createLinearGradient(x,y,x+w,y+hh);
+  g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
+  c.fillStyle=g;rr(c,x,y,w,hh,14*sc);c.fill();
+  c.fillStyle="#13151a";rr(c,x+5*sc,y+5*sc,w-10*sc,hh-10*sc,10*sc);c.fill();
+  c.textBaseline="top";
+  var px=x+16*sc,pw=w-32*sc,py=y+14*sc;
+  c.font="bold "+(20*sc)+"px GenZen,sans-serif";c.fillStyle=col[0];
+  c.fillText(s.tier.name+(s.h?"・削除/非公開":"")+(isNew?"　NEW":""),px,py);
+  py+=28*sc;
+  c.font="bold "+(24*sc)+"px GenZen,sans-serif";c.fillStyle="#f2f2f4";
+  var tl=wrapLines(c,s.title||"（無題）",pw,2);
+  tl.forEach(function(l,i){c.fillText(l,px,py+i*30*sc);});
+  py+=tl.length*30*sc+4*sc;
+  c.font=(18*sc)+"px GenZen,sans-serif";c.fillStyle="#9a9aa3";
+  c.fillText(wrapLines(c,s.author||"",pw,1)[0]||"",px,py);
+  c.fillText(fmt(s.views)+" 再生　No."+s.id,px,y+hh-32*sc);
+}
+function frameCanvas(w,hh){var cv=document.createElement("canvas");cv.width=w;cv.height=hh;var c=cv.getContext("2d");c.fillStyle="#000";c.fillRect(0,0,w,hh);return[cv,c];}
+function drawHeadFoot(c,w,hh,title,sub){
+  c.textBaseline="top";c.fillStyle="#f2f2f4";c.font="bold 40px GenZen,sans-serif";c.fillText("すべあな界隈ガチャ",30,24);
+  c.fillStyle="#8e9bff";c.font="22px GenZen,sans-serif";c.fillText(title,30,76);
+  if(sub){c.fillStyle="#9a9aa3";c.fillText(sub,30,106);}
+  c.fillStyle="#9a9aa3";c.font="20px GenZen,sans-serif";
+  c.fillText(siteUrl(),30,hh-62);c.fillText("曲データ：全て歌詞の所為です。 https://lyrics.imicomweb.com/",30,hh-34);
+}
+function drawResult(L){
+  var n=L.res.length,cols=n<=10?2:5,cw=n<=10?520:380,gap=12,rows=Math.ceil(n/cols);
+  var W=30*2+cols*cw+(cols-1)*gap,top=150,H=top+rows*(CH+gap)+90;
+  var f=frameCanvas(W,H),cv=f[0],c=f[1];
+  drawHeadFoot(c,W,H,L.g.n+" の結果",L.sum);
+  L.res.forEach(function(r,i){drawCard(c,r.s,30+(i%cols)*(cw+gap),top+Math.floor(i/cols)*(CH+gap),cw,1,r.n);});
+  return cv;
+}
+function shareSong(s){
+  withFont(function(){
+    var sc=1.5,w=CH*0+420*sc,H=150+CH*sc+100,W=w+60;
+    var f=frameCanvas(W,H),cv=f[0],c=f[1];
+    drawHeadFoot(c,W,H,"No."+s.id+" をおすすめします","");
+    drawCard(c,s,30,130,w,sc,false);
+    shareCanvas(cv,"「"+s.title+"」(No."+s.id+") を図鑑に入れました！ #すべあな界隈ガチャ",siteUrl("?song="+s.id),"song-"+s.id+".png");
+  });
+}
+function shareComplete(){
+  if(!(SONGS.length>0&&ownedCount()===SONGS.length))return;
+  withFont(function(){
+    var f=frameCanvas(900,420),cv=f[0],c=f[1];
+    drawHeadFoot(c,900,420,"図鑑コンプリート！","");
+    c.fillStyle="#f7d96b";c.font="bold 64px GenZen,sans-serif";c.fillText("🏆 "+SONGS.length+"曲すべて収集",60,170);
+    c.fillStyle="#f2f2f4";c.font="26px GenZen,sans-serif";c.fillText("達成日："+save.ach.complete,60,262);
+    shareCanvas(cv,"すべあな界隈ガチャの図鑑をコンプリートしました！（"+SONGS.length+"曲） #すべあな界隈ガチャ",siteUrl(),"complete.png");
+  });
 }
 function renderAgain(){
   var g=lastG,btn=$("again");
@@ -361,6 +480,7 @@ function draw(gi){
   var g=gi;
   if(busy||save.pts<g.c||!hasPool(g))return;
   if(g.lock&&!save[g.lock])return;
+  if(g.hid&&!save.uhid)return;
   if(g.req&&!save[g.req])return;
   if(g.site!==undefined&&(!save.uurl||(g.k===10&&!save.u10)))return;
   if(g.fr!==undefined&&(!save.ufr||(g.k===10&&!save.u10)))return;
@@ -379,7 +499,7 @@ function draw(gi){
       res.push({s:s,n:isNew});
     }
     save.pts+=gain;var ach=checkAch();store();
-    var html='<div class="sum"><b>'+g.n+'を引いたよ！</b>'+(ach?'<br><b>🏆 実績解除：図鑑コンプリート！</b>':'')+'<br>新規 '+newN+' 曲 ／ ポイント +'+gain+(g.c?'（消費 '+g.c+'）':'')+' ／ 所持 '+fmt(save.pts)+'pt</div>';
+    var html='<div class="sum"><b>'+g.n+'を引いたよ！</b>'+(ach?'<br><b>🏆 実績解除：図鑑コンプリート！</b>':'')+'<br>新規 '+newN+' 曲 ／ ポイント +'+gain+(g.c?'（消費 '+g.c+'）':'')+' ／ 所持 '+fmt(save.pts)+'pt</div><div class="fb" style="margin-bottom:12px"><button class="b alt" id="rsave">画像で保存</button><button class="b alt" id="rshare">Xで共有</button></div>';
     if(g.k<=10){
       html+='<div class="grid'+(g.k===1?' one':'')+'">'+res.map(function(r,i){return cardHtml(r.s,r.n,save.owned[r.s.id],i*90);}).join("")+'</div>';
     }else{
@@ -387,6 +507,10 @@ function draw(gi){
       html+='<div class="grid">'+sorted.map(function(r,i){return cardHtml(r.s,r.n,save.owned[r.s.id],Math.min(i,20)*40);}).join("")+'</div>';
     }
     $("stage").innerHTML=html;$("stage").scrollTop=0;
+    var ordered=g.k>10?res.slice().sort(function(a,b){return b.s.views-a.s.views;}):res;
+    var L={res:ordered,g:g,sum:"新規 "+newN+" 曲 ／ ポイント +"+gain};
+    $("rsave").onclick=function(){withFont(function(){drawResult(L).toBlob(function(b){dlBlob(b,"gacha-result.png");},"image/png");});};
+    $("rshare").onclick=function(){withFont(function(){shareCanvas(drawResult(L),"すべあな界隈ガチャで"+g.n+"を引きました！（新規 "+newN+" 曲） #すべあな界隈ガチャ",siteUrl(),"gacha-result.png");});};
     busy=false;renderAgain();
     $("rnav").classList.remove("off");
   },750);
@@ -419,21 +543,24 @@ function renderZukan(){
   SONGS.forEach(function(s){var c=cnt[s.tier.k];c[1]++;if(save.owned[s.id])c[0]++;});
   $("stat").textContent="集めた曲："+ownedCount()+" / "+SONGS.length+"　累計"+save.draws+"回　所持 "+fmt(save.pts)+"pt";
   var tabs=[["all","すべて（集めた曲）"]].concat(TIERS.map(function(t){return[t.k,t.name+" "+cnt[t.k][0]+"/"+cnt[t.k][1]];}));
+  if(save.uhid)tabs.push(["hid","削除/非公開 "+HSONGS.filter(function(s){return save.owned[s.id];}).length+"/"+HSONGS.length]);
   $("ftabs").innerHTML=tabs.map(function(t){return'<button data-f="'+t[0]+'"'+(t[0]===zf?' class="on"':'')+'>'+t[1]+'</button>';}).join("");
   Array.prototype.forEach.call(document.querySelectorAll("#ftabs button"),function(b){
     b.onclick=function(){zf=b.dataset.f;zshown=60;renderZukan();};
   });
   var showUnk=zf==="ruby"||zf==="diamond"||zf==="gold";
   var zq=$("zin").value.trim().toLowerCase();
-  var items=SORTED.filter(function(s){
+  var items=(zf==="hid"?SORTEDH:SORTED).filter(function(s){
+    if(zf==="hid")return save.owned[s.id]&&(!zq||s.q.indexOf(zq)>-1);
     if(zf!=="all"&&s.tier.k!==zf)return false;
     if(zq)return save.owned[s.id]&&s.q.indexOf(zq)>-1;
     return save.owned[s.id]||showUnk;
   });
   $("zgrid").innerHTML=items.slice(0,zshown).map(function(s){
-    if(save.owned[s.id])return cardHtml(s,false,save.owned[s.id],0);
+    if(save.owned[s.id])return cardHtml(s,false,save.owned[s.id],0,true);
     return '<div class="card unk normal"><div class="in">？</div></div>';
   }).join("")||'<p class="sub">まだ集めた曲がありません。</p>';
+  Array.prototype.forEach.call(document.querySelectorAll("#zgrid .shr"),function(b){b.onclick=function(){shareSong(ALLBY[b.dataset.sid]);};});
   $("more").classList.toggle("hide",items.length<=zshown);
   $("more").onclick=function(){zshown+=60;renderZukan();};
 }
@@ -445,14 +572,16 @@ $("zin").addEventListener("input",function(){zshown=60;renderZukan();});
 $("rs").onclick=function(){
   var r=$("rs");
   if(r.dataset.arm==="1"){
-    save={owned:{},draws:0,pts:0,u10:false,ufr:false,uurl:false,ach:{}};store();renderZukan();
+    save={owned:{},draws:0,pts:0,u10:false,ufr:false,uurl:false,uhid:false,hidSeen:false,ach:{}};store();renderZukan();
     r.textContent="記録を消す";r.dataset.arm="0";
   }else{
     r.textContent="もう一度押すと消えます";r.dataset.arm="1";
   }
 };
 $("foot").innerHTML='曲データ：<a href="https://lyrics.imicomweb.com/" target="_blank" rel="noopener">全て歌詞の所為です。</a>（公式API）　最終確認：'+DATA_CHECKED+'（削除済みなどを除く'+fmt(SONGS.length)+'曲を収録）<br>フォント：源全角ゴ改　／　非公式のファン作品です。';
-show("home");
+var sp=null;try{sp=new URLSearchParams(location.search).get("song");}catch(e){}
+sharedSong=(sp&&ALLBY[sp])?ALLBY[sp]:null;
+show(sharedSong?"menu":"home");
 var ld=document.getElementById("ld");if(ld)ld.remove();
 //__END_BOOT__
 }

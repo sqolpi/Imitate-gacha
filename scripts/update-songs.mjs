@@ -14,7 +14,7 @@ const MIN_SONGS = 5000; // これより少なければ異常とみなし、上�
 export function convert(x) {
   if (!x.is_subeana) return null;                       // 非すべあな曲
   if (EXCLUDE_CATEGORY.has(x.category)) return null;    // 除外カテゴリ
-  if (x.is_deleted || x.is_draft || x.is_limited || x.is_questionable) return null;
+  const hidden = x.is_deleted || x.is_draft || x.is_limited || x.is_questionable ? 1 : 0; // 削除/非公開限定ガチャ用
   const frames = (x.imitates || []).filter((i) => FRAME_IDS.has(i));
   return [
     x.id,
@@ -23,6 +23,7 @@ export function convert(x) {
     x.url || [],
     x.view || 0,
     frames,
+    hidden,
   ];
 }
 
@@ -57,7 +58,8 @@ async function main() {
     page++;
     await sleep(650);
   }
-  if (rows.size < MIN_SONGS) throw new Error(`曲数が少なすぎます (${rows.size})。上書きしません。`);
+  const regular = [...rows.values()].filter((r) => !r[6]).length;
+  if (regular < MIN_SONGS) throw new Error(`曲数が少なすぎます (${regular})。上書きしません。`);
 
   // 日本時間の日付 (YYYY-MM-DD)
   const updated = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
@@ -65,12 +67,13 @@ async function main() {
   const text =
     "{\n" +
     `"updated": "${updated}",\n` +
-    `"count": ${rows.size},\n` +
+    `"count": ${regular},\n` +
+    `"hidden_count": ${rows.size - regular},\n` +
     `"source": "https://lyrics.imicomweb.com/ (公式API)  取得${total}曲中、条件に合う曲のみ",\n` +
-    `"columns": ["id","title","author","urls","views","frames"],\n` +
+    `"columns": ["id","title","author","urls","views","frames","hidden"],\n` +
     `"songs": [\n` + lines.join(",\n") + "\n]\n}\n";
   writeFileSync("songs.json", text);
-  console.log(`songs.json を保存しました: ${rows.size}曲 / ${updated}`);
+  console.log(`songs.json を保存しました: 通常${regular}曲 + 削除/非公開${rows.size - regular}曲 / ${updated}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
