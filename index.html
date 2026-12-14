@@ -215,7 +215,7 @@ function renderRib(){
   var own=0,ho=0;SONGS.forEach(function(s){if(save.owned[s.id])own++;});
   var pc=SONGS.length?Math.floor(own/SONGS.length*1000)/10:0;
   var t='<b>'+fmt(save.pts)+'pt</b>　図鑑 '+fmt(own)+'/'+fmt(SONGS.length)+'（'+pc+'%）';
-  if(save.hidSeen||save.uhid){HSONGS.forEach(function(s){if(save.owned[s.id])ho++;});t+='　非公開 '+fmt(ho)+'/'+fmt(HSONGS.length);}
+  if(save.hidSeen||save.uhid){HSONGS.forEach(function(s){if(save.owned[s.id])ho++;});t+='　削除/非公開図鑑 '+fmt(ho)+'/'+fmt(HSONGS.length)+'（'+(HSONGS.length?Math.floor(ho/HSONGS.length*1000)/10:0)+'%）';}
   $("rst").innerHTML=t;
 }
 function store(){renderRib();try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
@@ -423,7 +423,7 @@ function renderAch(){
   if($("achc"))$("achc").onclick=function(){achOpen=!achOpen;renderAch();};
   if($("achshare"))$("achshare").onclick=shareComplete;
 }
-var HG=[{n:"削除/非公開限定 1連",c:0,k:1,hid:true,uni:true},{n:"削除/非公開限定 10連",c:0,k:10,hid:true,uni:true},{n:"削除/非公開限定 100連",c:300,k:100,hid:true,uni:true},{n:"削除/非公開 未入手限定 1連",c:0,k:1,hid:true,uni:true,un:true},{n:"削除/非公開 未入手限定 10連",c:0,k:10,hid:true,uni:true,un:true},{n:"削除/非公開 未入手限定 100連",c:300,k:100,hid:true,uni:true,un:true}];
+var HG=[{n:"削除/非公開限定 1連",c:15,k:1,hid:true,uni:true},{n:"削除/非公開限定 10連",c:120,k:10,hid:true,uni:true},{n:"削除/非公開限定 100連",c:1000,k:100,hid:true,uni:true},{n:"削除/非公開 未入手限定 1連",c:50,k:1,hid:true,uni:true,un:true},{n:"削除/非公開 未入手限定 10連",c:500,k:10,hid:true,uni:true,un:true}];
 function renderHidden(){
   var seen=save.hidSeen||save.uhid;
   $("hsec").classList.toggle("hide",!seen);
@@ -607,7 +607,7 @@ function renderZukan(){
   SONGS.forEach(function(s){var c=cnt[s.tier.k];c[1]++;if(save.owned[s.id])c[0]++;});
   $("stat").textContent="集めた曲："+ownedCount()+" / "+SONGS.length+"　累計"+save.draws+"回　所持 "+fmt(save.pts)+"pt";
   var tabs=[["all","すべて（集めた曲）"]].concat(TIERS.map(function(t){return[t.k,t.name+" "+cnt[t.k][0]+"/"+cnt[t.k][1]];}));
-  if(save.hidSeen||save.uhid)tabs.push(["hid","削除/非公開 "+HSONGS.filter(function(s){return save.owned[s.id];}).length+"/"+HSONGS.length]);
+  if(save.hidSeen||save.uhid)tabs.push(["hid","削除/非公開図鑑 "+HSONGS.filter(function(s){return save.owned[s.id];}).length+"/"+HSONGS.length]);
   $("ftabs").innerHTML=tabs.map(function(t){return'<button data-f="'+t[0]+'"'+(t[0]===zf?' class="on"':'')+'>'+t[1]+'</button>';}).join("");
   Array.prototype.forEach.call(document.querySelectorAll("#ftabs button"),function(b){
     b.onclick=function(){zf=b.dataset.f;zshown=60;renderZukan();};
