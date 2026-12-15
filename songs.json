@@ -1,8 +1,8 @@
 {
 "updated": "2026-12-15",
-"count": 9167,
+"count": 9168,
 "hidden_count": 2850,
-"source": "https://lyrics.imicomweb.com/ (公式API)  取得15066曲中、条件に合う曲のみ",
+"source": "https://lyrics.imicomweb.com/ (公式API)  取得15069曲中、条件に合う曲のみ",
 "columns": ["id","title","author","urls","views","frames","hidden"],
 "songs": [
   [1,"DSC_0001.AVI","全てあなたの所為です。",["https://nicovideo.jp/watch/sm33837379"],0,[],1],
@@ -12021,6 +12021,7 @@
   [15838,"フィレルレーヴ","全て遺却の所為です。",["https://youtu.be/SH4U2WBpXo0"],26,[],0],
   [15839,"　","全て瞳の所為です。",[],0,[],0],
   [15840,"0x16c","全てわたしの言行です。",["https://youtu.be/5F1_tfa9Th4"],0,[],1],
-  [15841,"†升天††升天††升天†（Exercises)","全て時間の所為です。",["https://youtu.be/nReSkr2HMpo"],0,[11],1]
+  [15841,"†升天††升天††升天†（Exercises)","全て時間の所為です。",["https://youtu.be/nReSkr2HMpo"],0,[11],1],
+  [15843,"­","全て瞳の所為です。",["https://youtu.be/l9zQJUoEIu8"],634,[],0]
 ]
 }
