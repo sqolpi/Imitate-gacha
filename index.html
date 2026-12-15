@@ -423,7 +423,7 @@ function renderAch(){
         html+='<div class="achd"><p>達成日：'+dt+'<br>現在の図鑑：'+own+' / '+SONGS.length+'（'+(cur?'コンプリート中':'曲が追加されて、いまは未達成です')+'）</p><button class="b" id="achshare"'+(cur?'':' disabled')+'>Xで共有</button><p class="sub" style="margin:10px 0 0">'+(cur?'画像とサイトのURLを付けて共有できます。':'共有できるのは、現在も図鑑が100％のときだけです。')+'</p></div>';
       }
     }else if(dt){
-      html+='<div class="achrow on" style="cursor:default">🏆 '+a.n+'<span class="ar">'+dt+' 達成</span></div>';
+      html+='<div class="achrow on" style="cursor:default">🏆 '+a.n+'<span class="ar">'+dt+' 達成</span><div style="margin-top:8px"><button class="shr" style="margin-left:0" data-aid="'+a.id+'">Xで共有</button></div></div>';
     }else{
       html+='<div class="achrow" style="cursor:default">🔒 '+a.n+'<span class="ar">'+a.p()+'</span></div>';
     }
@@ -431,6 +431,7 @@ function renderAch(){
   var banner=pendingAch.length?'<div class="sum"><b>🏆 実績解除：</b>'+esc(pendingAch.join(' ／ '))+'</div>':'';
   pendingAch=[];
   $("achlist").innerHTML=banner+'<p class="sub">解除した実績：'+done+' / '+ACH.length+'</p>'+html;
+  Array.prototype.forEach.call(document.querySelectorAll("#achlist .shr"),function(b){b.onclick=function(){shareAch(b.dataset.aid);};});
   if($("achc"))$("achc").onclick=function(){achOpen=!achOpen;renderAch();};
   if($("achshare"))$("achshare").onclick=shareComplete;
 }
@@ -517,6 +518,18 @@ function shareSong(s){
     drawHeadFoot(c,W,H,"No."+s.id+" をおすすめします","");
     drawCard(c,s,30,130,w,sc,false);
     shareCanvas(cv,"「"+s.title+"」(No."+s.id+") を図鑑に入れました！ #すべあな界隈ガチャ",siteUrl("?song="+s.id),"song-"+s.id+".png");
+  });
+}
+function shareAch(id){
+  var a=ACH.filter(function(x){return x.id===id;})[0];
+  if(!a||!save.ach[id])return;
+  withFont(function(){
+    var f=frameCanvas(900,420),cv=f[0],c=f[1];
+    drawHeadFoot(c,900,420,"実績解除！","");
+    c.textBaseline="top";c.fillStyle="#f7d96b";c.font="bold 48px GenZen,sans-serif";
+    wrapLines(c,"🏆 "+a.n,780,2).forEach(function(l,i){c.fillText(l,60,150+i*64);});
+    c.fillStyle="#f2f2f4";c.font="26px GenZen,sans-serif";c.fillText("達成日："+save.ach[id],60,290);
+    shareCanvas(cv,"すべあな界隈ガチャで実績「"+a.n+"」を解除しました！ #すべあな界隈ガチャ",siteUrl(),"achievement-"+id+".png");
   });
 }
 function shareComplete(){
