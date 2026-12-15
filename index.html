@@ -216,7 +216,7 @@ function renderRib(){
   var own=0,ho=0;SONGS.forEach(function(s){if(save.owned[s.id])own++;});
   var pc=SONGS.length?Math.floor(own/SONGS.length*1000)/10:0;
   var t='<b>'+fmt(save.pts)+'pt</b>　図鑑 '+fmt(own)+'/'+fmt(SONGS.length)+'（'+pc+'%）';
-  if(save.hidSeen||save.uhid){HSONGS.forEach(function(s){if(save.owned[s.id])ho++;});t+='　削除/非公開図鑑 '+fmt(ho)+'/'+fmt(HSONGS.length)+'（'+(HSONGS.length?Math.floor(ho/HSONGS.length*1000)/10:0)+'%）';}
+  if(hidVis()){HSONGS.forEach(function(s){if(save.owned[s.id])ho++;});t+='　削除/非公開図鑑 '+fmt(ho)+'/'+fmt(HSONGS.length)+'（'+(HSONGS.length?Math.floor(ho/HSONGS.length*1000)/10:0)+'%）';}
   $("rst").innerHTML=t;
 }
 function store(){renderRib();try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
@@ -438,6 +438,21 @@ function renderAch(){
   });
 }
 
+var HG=[{n:"削除/非公開限定 1連",c:15,k:1,hid:true,uni:true},{n:"削除/非公開限定 10連",c:120,k:10,hid:true,uni:true},{n:"削除/非公開限定 100連",c:1000,k:100,hid:true,uni:true},{n:"削除/非公開 未入手限定 1連",c:50,k:1,hid:true,uni:true,un:true},{n:"削除/非公開 未入手限定 10連",c:500,k:10,hid:true,uni:true,un:true}];
+function hidVis(){return !!(save.uhid||(save.ach&&save.ach.z90)||save.hidSeen);}
+function renderHidden(){
+  var seen=hidVis();
+  $("hsec").classList.toggle("hide",!seen);
+  if(!seen)return;
+  var locked=!save.uhid;
+  $("hbox").classList.toggle("hide",locked);$("hun").classList.toggle("hide",!locked);
+  $("hun").textContent="削除／非公開限定ガチャを解放（10000pt）";$("hun").disabled=save.pts<10000;
+  $("hun").onclick=function(){if(save.pts<10000)return;save.pts-=10000;save.uhid=true;store();renderMenu();};
+  $("hnote").textContent=locked?"図鑑90％突破の実績を解除した人向けのガチャです。削除済み・非公開になった曲だけが出ます。":"削除済み・非公開になった曲だけが出ます（"+HSONGS.length+"曲）。どの曲も同じ確率で出ます。曲の詳細ページが見られないものもあります。";
+  $("hgl").innerHTML=HG.map(function(g,i){var ok=hasPool(g);return'<div class="row"><div class="nm"><b>'+g.n+'</b></div><button data-h="'+i+'"'+((save.pts<g.c||!ok)?' disabled':'')+'>'+(ok?(g.c?g.c+"pt":"無料"):"対象なし")+'</button></div>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#hgl button"),function(b){b.onclick=function(){draw(HG[+b.dataset.h]);};});
+}
+
 // ---- 画像化・共有 ----
 function siteUrl(q){return location.origin+location.pathname+(q||"");}
 function dlBlob(b,name){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();}
@@ -611,7 +626,7 @@ function renderZukan(){
   SONGS.forEach(function(s){var c=cnt[s.tier.k];c[1]++;if(save.owned[s.id])c[0]++;});
   $("stat").textContent="集めた曲："+ownedCount()+" / "+SONGS.length+"　累計"+save.draws+"回　所持 "+fmt(save.pts)+"pt";
   var tabs=[["all","すべて（集めた曲）"]].concat(TIERS.map(function(t){return[t.k,t.name+" "+cnt[t.k][0]+"/"+cnt[t.k][1]];}));
-  if(save.hidSeen||save.uhid)tabs.push(["hid","削除/非公開図鑑 "+HSONGS.filter(function(s){return save.owned[s.id];}).length+"/"+HSONGS.length]);
+  if(hidVis())tabs.push(["hid","削除/非公開図鑑 "+HSONGS.filter(function(s){return save.owned[s.id];}).length+"/"+HSONGS.length]);
   $("ftabs").innerHTML=tabs.map(function(t){return'<button data-f="'+t[0]+'"'+(t[0]===zf?' class="on"':'')+'>'+t[1]+'</button>';}).join("");
   Array.prototype.forEach.call(document.querySelectorAll("#ftabs button"),function(b){
     b.onclick=function(){zf=b.dataset.f;zshown=60;renderZukan();};
