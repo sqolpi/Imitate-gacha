@@ -1,9 +1,9 @@
 {
 "updated": "2026-12-15",
-"count": 8140,
-"hidden_count": 2174,
+"count": 8144,
+"hidden_count": 2175,
 "lack_excluded": 1585,
-"source": "https://lyrics.imicomweb.com/ (公式API)  取得15070曲中、条件に合う曲のみ",
+"source": "https://lyrics.imicomweb.com/ (公式API)  取得15075曲中、条件に合う曲のみ",
 "columns": ["id","title","author","urls","views","frames","hidden"],
 "songs": [
   [1,"DSC_0001.AVI","全てあなたの所為です。",["https://nicovideo.jp/watch/sm33837379"],0,[],1],
@@ -10319,6 +10319,11 @@
   [15840,"0x16c","全てわたしの言行です。",["https://youtu.be/5F1_tfa9Th4"],0,[],1],
   [15841,"†升天††升天††升天†（Exercises)","全て時間の所為です。",["https://youtu.be/nReSkr2HMpo"],0,[11],1],
   [15843,"­","全て瞳の所為です。",["https://youtu.be/l9zQJUoEIu8"],634,[],0],
-  [15845,"░░░","一部はあなたの形象です。",[],0,[11],1]
+  [15845,"░░░","一部はあなたの形象です。",[],0,[11],1],
+  [15846,"𓇻 [解けた朝影風アレンジ]","スコルピ",["https://x.com/sqolpi/status/2085629011791945826"],0,[],0],
+  [15847,"E[short]サビアレンジ","スコルピ",["https://x.com/sqolpi/status/2083855324495347753"],0,[],0],
+  [15848,"「░ ░░ ░░░」- Single","一部はあなたの形象です。",[],0,[],1],
+  [15849,"︐","U+FF0C",["https://nicovideo.jp/watch/sm47167934","https://youtu.be/ICrhFqI1e8U"],4,[8,10,13],0],
+  [15850,"頸椎","ごまおかき",["https://youtu.be/h4dZzU4wT28"],0,[18],0]
 ]
 }
