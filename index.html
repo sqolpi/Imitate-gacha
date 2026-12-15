@@ -185,7 +185,8 @@ var TIERS=[
 {k:"normal",name:"通常枠",min:0,w:74}
 ];
 function tierOf(v){for(var i=0;i<TIERS.length;i++){if(v>=TIERS[i].min)return TIERS[i];}return TIERS[3];}
-ALL.forEach(function(s){s.tier=tierOf(s.views);s.q=(s.title+" "+s.author+" "+s.u.join(" ")).toLowerCase();var _m={};s.u.forEach(function(u){_m[siteOf(u)[0]]=1;});s.sites=Object.keys(_m);s.nv=s.u.length>0&&s.sites.every(function(k){return k==="x"||k==="scr";});});
+var GOLD_IDS={2305:1,2128:1}; // 再生回数に関わらず金枠にする曲
+ALL.forEach(function(s){s.tier=GOLD_IDS[s.id]?TIERS[2]:tierOf(s.views);s.q=(s.title+" "+s.author+" "+s.u.join(" ")).toLowerCase();var _m={};s.u.forEach(function(u){_m[siteOf(u)[0]]=1;});s.sites=Object.keys(_m);s.nv=s.u.length>0&&s.sites.every(function(k){return k==="x"||k==="scr";});});
 var SORTED=SONGS.slice().sort(function(a,b){return b.views-a.views;});
 var SORTEDH=HSONGS.slice().sort(function(a,b){return b.views-a.views;});
 var BYID={};SONGS.forEach(function(s){BYID[s.id]=s;});

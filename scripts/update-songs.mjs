@@ -14,7 +14,8 @@ const MIN_SONGS = 5000; // これより少なければ異常とみなし、上�
 export function convert(x) {
   if (!x.is_subeana) return null;                       // 非すべあな曲
   if (EXCLUDE_CATEGORY.has(x.category)) return null;    // 除外カテゴリ
-  const hidden = x.is_deleted || x.is_draft || x.is_limited || x.is_questionable ? 1 : 0; // 削除/非公開限定ガチャ用
+  if (x.is_draft) return null;                         // 未完成(下書き)タグの曲は、ガチャにも出さない
+  const hidden = x.is_deleted || x.is_limited || x.is_questionable ? 1 : 0; // 削除/非公開限定ガチャ用
   const frames = (x.imitates || []).filter((i) => FRAME_IDS.has(i));
   return [
     x.id,
@@ -29,9 +30,9 @@ export function convert(x) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function getPage(page, size) {
+async function getPage(page, size, extra = "") {
   for (let t = 0; t < 6; t++) {
-    const res = await fetch(`${BASE}?page=${page}&size=${size}&sort=id`, {
+    const res = await fetch(`${BASE}?page=${page}&size=${size}&sort=id${extra}`, {
       headers: { Accept: "application/json" },
     });
     if (res.status === 429) { await sleep(3000); continue; }
@@ -39,6 +40,26 @@ async function getPage(page, size) {
     return res.json();
   }
   throw new Error("アクセスが混み合っています");
+}
+
+// 未完成タグ(is_lack)の曲のIDを集める。APIの絞り込み機能を使う。
+// 絞り込みが効いていない（全曲が返る）場合は採用しない。
+async function fetchLackIds(total) {
+  for (const v of ["True", "true", "1"]) {
+    const ids = new Set();
+    let page = 1, max = 1;
+    while (page <= max) {
+      const d = await getPage(page, 200, `&is_lack=${v}`);
+      if (d.page !== page) break;
+      max = d.max_page;
+      for (const x of d.result) ids.add(x.id);
+      page++;
+      await sleep(650);
+    }
+    if (ids.size < total * 0.5) return { ids, used: v };
+    console.warn(`is_lack=${v} の絞り込みが効いていないようです (${ids.size}曲)`);
+  }
+  return { ids: new Set(), used: null };
 }
 
 async function main() {
@@ -58,6 +79,11 @@ async function main() {
     page++;
     await sleep(650);
   }
+  const lack = await fetchLackIds(total);
+  if (lack.used === null) console.warn("::warning::未完成タグ(is_lack)の絞り込みができませんでした。除外していません。");
+  let lackRemoved = 0;
+  for (const id of lack.ids) if (rows.delete(id)) lackRemoved++;
+  console.log(`未完成タグの曲を除外: ${lackRemoved}曲 (is_lack=${lack.used})`);
   const regular = [...rows.values()].filter((r) => !r[6]).length;
   if (regular < MIN_SONGS) throw new Error(`曲数が少なすぎます (${regular})。上書きしません。`);
 
@@ -69,6 +95,7 @@ async function main() {
     `"updated": "${updated}",\n` +
     `"count": ${regular},\n` +
     `"hidden_count": ${rows.size - regular},\n` +
+    `"lack_excluded": ${lack.used === null ? "null" : lackRemoved},\n` +
     `"source": "https://lyrics.imicomweb.com/ (公式API)  取得${total}曲中、条件に合う曲のみ",\n` +
     `"columns": ["id","title","author","urls","views","frames","hidden"],\n` +
     `"songs": [\n` + lines.join(",\n") + "\n]\n}\n";
