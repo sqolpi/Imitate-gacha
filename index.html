@@ -287,6 +287,7 @@ function cardHtml(s,isNew,count,delay,share){
 // ---- 画面 ----
 var busy=false,lastG=null;
 function show(name){
+  syncAch();
   renderRib();
   var rm={home:"home",menu:"menu",search:"menu",result:"menu",zukan:"zukan",ach:"ach"};
   Array.prototype.forEach.call(document.querySelectorAll("#rib button"),function(b){b.classList.toggle("on",b.dataset.r===rm[name]);});
@@ -402,6 +403,13 @@ function checkAch(){
   });
   return got;
 }
+var pendingAch=[];
+function syncAch(){
+  var before=save.hidSeen,got=checkAch();
+  if(got.length){pendingAch=pendingAch.concat(got);}
+  if(got.length||save.hidSeen!==before)store();
+  return got;
+}
 var achOpen=false;
 function renderAch(){
   var done=0,html="";
@@ -420,7 +428,9 @@ function renderAch(){
       html+='<div class="achrow" style="cursor:default">🔒 '+a.n+'<span class="ar">'+a.p()+'</span></div>';
     }
   });
-  $("achlist").innerHTML='<p class="sub">解除した実績：'+done+' / '+ACH.length+'</p>'+html;
+  var banner=pendingAch.length?'<div class="sum"><b>🏆 実績解除：</b>'+esc(pendingAch.join(' ／ '))+'</div>':'';
+  pendingAch=[];
+  $("achlist").innerHTML=banner+'<p class="sub">解除した実績：'+done+' / '+ACH.length+'</p>'+html;
   if($("achc"))$("achc").onclick=function(){achOpen=!achOpen;renderAch();};
   if($("achshare"))$("achshare").onclick=shareComplete;
 }
@@ -437,18 +447,6 @@ function renderHidden(){
   $("hgl").innerHTML=HG.map(function(g,i){return'<div class="row"><div class="nm"><b>'+g.n+'</b></div><button data-h="'+i+'"'+((save.pts<g.c||!hasPool(g))?' disabled':'')+'>'+(hasPool(g)?(g.c?g.c+"pt":"無料"):"対象なし")+'</button></div>';}).join("");
   Array.prototype.forEach.call(document.querySelectorAll("#hgl button"),function(b){b.onclick=function(){draw(HG[+b.dataset.h]);};});
 }
-var achOpen=false;
-function renderAch(){
-  var done=save.ach&&save.ach.complete,own=ownedCount(),cur=SONGS.length>0&&own===SONGS.length;
-  var html='<div class="achrow'+(done?' on':'')+'" id="achc">'+(done?'🏆 図鑑コンプリート　'+save.ach.complete+' 達成<span class="ar">'+(achOpen?'▲':'▼')+'</span>':'？？？　図鑑を100％にする（現在 '+own+' / '+SONGS.length+'）')+'</div>';
-  if(done&&achOpen){
-    html+='<div class="achd"><p>達成日：'+save.ach.complete+'<br>現在の図鑑：'+own+' / '+SONGS.length+'（'+(cur?'コンプリート中':'曲が追加されて、いまは未達成です')+'）</p><button class="b" id="achshare"'+(cur?'':' disabled')+'>Xで共有</button><p class="sub" style="margin:10px 0 0">'+(cur?'画像とサイトのURLを付けて共有できます。':'共有できるのは、現在も図鑑が100％のときだけです。')+'</p></div>';
-  }
-  $("achlist").innerHTML=html;
-  if(done)$("achc").onclick=function(){achOpen=!achOpen;renderAch();};
-  if($("achshare"))$("achshare").onclick=shareComplete;
-}
-
 // ---- 画像化・共有 ----
 function siteUrl(q){return location.origin+location.pathname+(q||"");}
 function dlBlob(b,name){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();}
