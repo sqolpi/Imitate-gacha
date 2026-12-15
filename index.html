@@ -410,44 +410,34 @@ function syncAch(){
   if(got.length||save.hidSeen!==before)store();
   return got;
 }
-var achOpen=false;
+var RATIO={z50:1,z75:1,z90:1,complete:1,h50:1,h75:1,h90:1,h100:1,both:1};
+var achOpen=null;
 function renderAch(){
   var done=0,html="";
   ACH.forEach(function(a){
-    var dt=a.id==="complete"?(save.ach.complete||save.ach.complete_):save.ach[a.id];
+    var dt=save.ach[a.id]||(a.id==="complete"?save.ach.complete_:"");
     if(dt)done++;
-    if(a.id==="complete"&&dt){
-      html+='<div class="achrow on" id="achc">🏆 '+a.n+'<span class="ar">'+dt+' 達成 '+(achOpen?'▲':'▼')+'</span></div>';
-      if(achOpen){
-        var own=ownedCount(),cur=SONGS.length>0&&own===SONGS.length;
-        html+='<div class="achd"><p>達成日：'+dt+'<br>現在の図鑑：'+own+' / '+SONGS.length+'（'+(cur?'コンプリート中':'曲が追加されて、いまは未達成です')+'）</p><button class="b" id="achshare"'+(cur?'':' disabled')+'>Xで共有</button><p class="sub" style="margin:10px 0 0">'+(cur?'画像とサイトのURLを付けて共有できます。':'共有できるのは、現在も図鑑が100％のときだけです。')+'</p></div>';
-      }
-    }else if(dt){
-      html+='<div class="achrow on" style="cursor:default">🏆 '+a.n+'<span class="ar">'+dt+' 達成</span><div style="margin-top:8px"><button class="shr" style="margin-left:0" data-aid="'+a.id+'">Xで共有</button></div></div>';
-    }else{
+    if(!dt){
       html+='<div class="achrow" style="cursor:default">🔒 '+a.n+'<span class="ar">'+a.p()+'</span></div>';
+      return;
+    }
+    var open=achOpen===a.id,ratio=!!RATIO[a.id],can=ratio?a.ok():true;
+    html+='<div class="achrow on" data-aid="'+a.id+'">🏆 '+a.n+'<span class="ar">'+dt+' 達成 '+(open?'▲':'▼')+'</span></div>';
+    if(open){
+      html+='<div class="achd"><p>達成日：'+dt+(ratio?'<br>現在の状況：'+a.p()+'（'+(can?'条件を満たしています':'いまは条件を下回っています')+'）':'')+'</p><button class="b" data-share="'+a.id+'"'+(can?'':' disabled')+'>Xで共有</button><p class="sub" style="margin:10px 0 0">'+(can?'画像とサイトのURLを付けて共有できます。':'共有できるのは、現在もこの割合を満たしているときだけです。')+'</p></div>';
     }
   });
   var banner=pendingAch.length?'<div class="sum"><b>🏆 実績解除：</b>'+esc(pendingAch.join(' ／ '))+'</div>':'';
   pendingAch=[];
   $("achlist").innerHTML=banner+'<p class="sub">解除した実績：'+done+' / '+ACH.length+'</p>'+html;
-  Array.prototype.forEach.call(document.querySelectorAll("#achlist .shr"),function(b){b.onclick=function(){shareAch(b.dataset.aid);};});
-  if($("achc"))$("achc").onclick=function(){achOpen=!achOpen;renderAch();};
-  if($("achshare"))$("achshare").onclick=shareComplete;
+  Array.prototype.forEach.call(document.querySelectorAll("#achlist .achrow[data-aid]"),function(r){
+    r.onclick=function(){achOpen=(achOpen===r.dataset.aid)?null:r.dataset.aid;renderAch();};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#achlist button[data-share]"),function(b){
+    b.onclick=function(){shareAch(b.dataset.share);};
+  });
 }
-var HG=[{n:"削除/非公開限定 1連",c:15,k:1,hid:true,uni:true},{n:"削除/非公開限定 10連",c:120,k:10,hid:true,uni:true},{n:"削除/非公開限定 100連",c:1000,k:100,hid:true,uni:true},{n:"削除/非公開 未入手限定 1連",c:50,k:1,hid:true,uni:true,un:true},{n:"削除/非公開 未入手限定 10連",c:500,k:10,hid:true,uni:true,un:true}];
-function renderHidden(){
-  var seen=save.hidSeen||save.uhid;
-  $("hsec").classList.toggle("hide",!seen);
-  if(!seen)return;
-  var locked=!save.uhid;
-  $("hbox").classList.toggle("hide",locked);$("hun").classList.toggle("hide",!locked);
-  $("hun").textContent="削除／非公開限定ガチャを解放（10000pt）";$("hun").disabled=save.pts<10000;
-  $("hun").onclick=function(){if(save.pts<10000)return;save.pts-=10000;save.uhid=true;store();renderMenu();};
-  $("hnote").textContent=locked?"図鑑が90％に届いた人向けのガチャです。削除済み・非公開になった曲だけが出ます。":"削除済み・非公開になった曲だけが出ます（"+HSONGS.length+"曲）。どの曲も同じ確率で出ます。曲の詳細ページが見られないものもあります。";
-  $("hgl").innerHTML=HG.map(function(g,i){return'<div class="row"><div class="nm"><b>'+g.n+'</b></div><button data-h="'+i+'"'+((save.pts<g.c||!hasPool(g))?' disabled':'')+'>'+(hasPool(g)?(g.c?g.c+"pt":"無料"):"対象なし")+'</button></div>';}).join("");
-  Array.prototype.forEach.call(document.querySelectorAll("#hgl button"),function(b){b.onclick=function(){draw(HG[+b.dataset.h]);};});
-}
+
 // ---- 画像化・共有 ----
 function siteUrl(q){return location.origin+location.pathname+(q||"");}
 function dlBlob(b,name){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();}
@@ -522,7 +512,9 @@ function shareSong(s){
 }
 function shareAch(id){
   var a=ACH.filter(function(x){return x.id===id;})[0];
-  if(!a||!save.ach[id])return;
+  if(!a||!(save.ach[id]||(id==="complete"&&save.ach.complete_)))return;
+  if(id==="complete"){shareComplete();return;}
+  if(RATIO[id]&&!a.ok())return;
   withFont(function(){
     var f=frameCanvas(900,420),cv=f[0],c=f[1];
     drawHeadFoot(c,900,420,"実績解除！","");
