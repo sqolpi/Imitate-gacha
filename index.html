@@ -112,7 +112,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <section id="s-menu" class="hide">
 <h2>ガチャを選ぶ</h2>
-<div id="shared"></div>
 <button class="b alt" data-go="search" style="width:100%;margin-bottom:12px">曲を検索して指定開放</button>
 <div class="pt">所持ポイント <b id="pts2">0</b> pt</div>
 <div class="gl" id="menu"></div>
@@ -159,6 +158,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <section id="s-zukan" class="hide">
 <h2>図鑑</h2>
+<div id="shared"></div>
 <div class="stat" id="stat"></div>
 <input class="inp" id="zin" type="search" placeholder="集めた曲を 曲名・作者・URL で検索">
 <div class="ftabs" id="ftabs"></div>
@@ -286,7 +286,10 @@ function cardHtml(s,isNew,count,delay,share){
 
 // ---- 画面 ----
 var busy=false,lastG=null;
+var curScreen=null;
 function show(name){
+  if(curScreen!==null&&name!==curScreen&&sharedSong){sharedSong=null;try{history.replaceState(null,"",location.pathname);}catch(e){}}
+  curScreen=name;
   syncAch();
   renderRib();
   var rm={home:"home",menu:"menu",search:"menu",result:"menu",zukan:"zukan",ach:"ach"};
@@ -307,7 +310,6 @@ function renderHome(){
 function costLabel(g){return g.c?g.c+"pt":"無料";}
 function renderMenu(){
   checkAch();store();
-  $("shared").innerHTML=sharedSong?'<div class="sec" style="margin:0 0 16px"><p class="sub">共有された曲（No.'+sharedSong.id+'）</p><div class="grid one">'+cardHtml(sharedSong,false,0,0)+'</div></div>':"";
   $("pts2").textContent=fmt(save.pts);
   $("menu").innerHTML=GACHAS.map(function(g,i){
     var empty=!hasPool(g),lk=g.lock&&!save[g.lock],rq=g.req&&!save[g.req],c=lk?g.uc:g.c;
@@ -621,7 +623,13 @@ function renderSearch(){
 $("sin").addEventListener("input",function(){sshown=30;renderSearch();});
 $("smore").onclick=function(){sshown+=30;renderSearch();};
 var zf="all",zshown=60;
+function renderShared(){
+  if(!sharedSong){$("shared").innerHTML="";return;}
+  var own=!!save.owned[sharedSong.id];
+  $("shared").innerHTML='<div class="sec" style="margin:0 0 16px"><p class="sub">共有された曲（No.'+sharedSong.id+'）　'+(own?'あなたはこの曲を持っています':'あなたはまだこの曲を持っていません')+'</p><div class="grid one">'+cardHtml(sharedSong,false,own?save.owned[sharedSong.id]:0,0)+'</div></div>';
+}
 function renderZukan(){
+  renderShared();
   var cnt={};TIERS.forEach(function(t){cnt[t.k]=[0,0];});
   SONGS.forEach(function(s){var c=cnt[s.tier.k];c[1]++;if(save.owned[s.id])c[0]++;});
   $("stat").textContent="集めた曲："+ownedCount()+" / "+SONGS.length+"　累計"+save.draws+"回　所持 "+fmt(save.pts)+"pt";
@@ -664,7 +672,7 @@ $("rs").onclick=function(){
 $("foot").innerHTML='曲データ：<a href="https://lyrics.imicomweb.com/" target="_blank" rel="noopener">全て歌詞の所為です。</a>（公式API）　最終確認：'+DATA_CHECKED+'（削除済みなどを除く'+fmt(SONGS.length)+'曲を収録）<br>フォント：源全角ゴ改　／　非公式のファン作品です。';
 var sp=null;try{sp=new URLSearchParams(location.search).get("song");}catch(e){}
 sharedSong=(sp&&ALLBY[sp])?ALLBY[sp]:null;
-show(sharedSong?"menu":"home");
+show(sharedSong?"zukan":"home");
 var ld=document.getElementById("ld");if(ld)ld.remove();
 //__END_BOOT__
 }
