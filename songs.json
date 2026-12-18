@@ -1,9 +1,9 @@
 {
-"updated": "2026-12-17",
-"count": 8147,
-"hidden_count": 2176,
-"lack_excluded": 1587,
-"source": "https://lyrics.imicomweb.com/ (公式API)  取得15088曲中、条件に合う曲のみ",
+"updated": "2026-12-18",
+"count": 8153,
+"hidden_count": 2177,
+"lack_excluded": 1586,
+"source": "https://lyrics.imicomweb.com/ (公式API)  取得15096曲中、条件に合う曲のみ",
 "columns": ["id","title","author","urls","views","frames","hidden"],
 "songs": [
   [1,"DSC_0001.AVI","全てあなたの所為です。",["https://nicovideo.jp/watch/sm33837379"],0,[],1],
@@ -6742,7 +6742,6 @@
   [9795,"そして時間は繰り返し、","全てあさりの所為です。",["https://youtu.be/3JFs6MPY2j4"],26,[],0],
   [9796,"∧∧[short]","この先は行き止まりです。",["https://youtu.be/Fb_DbKTg7mM"],207,[3],0],
   [9797,"眼光","全て瞳の所為です。",["https://youtu.be/kbBOLNm3UGo"],2735,[7],1],
-  [9803,"ℵ₀","終焉寺 開都",[],0,[636],1],
   [9804,"浮舟","曖昧置き場",["https://youtu.be/2OaUkQI0rPM"],174,[],0],
   [9805,"some footage and my stupid song","全て弱さの所為です。",["https://youtu.be/KQjH5bS2gII"],118,[],0],
   [9806,"3枠もどき","全て低気圧の所為です。",["https://youtu.be/eCTwdUV4Q98","https://youtu.be/Dvv1pNkJ1jc"],132,[11],0],
@@ -10318,6 +10317,7 @@
   [15824,"仪器(Rearr)","Mettbowle",["https://bilibili.com/video/BV1eo4y1j7TN"],0,[],0],
   [15834,"██把我逼到了的██地步。","XBLQM",[],0,[],1],
   [15836,"░░░【shorts.】","一部はあなたの形象です。",[],0,[11],1],
+  [15838,"フィレルレーヴ","全て遺却の所為です。",["https://youtu.be/SH4U2WBpXo0"],174,[14],0],
   [15840,"0x16c","全てわたしの言行です。",["https://youtu.be/5F1_tfa9Th4"],0,[],1],
   [15841,"†升天††升天††升天†（Exercises)","全て時間の所為です。",["https://youtu.be/nReSkr2HMpo"],0,[11],1],
   [15843,"­","全て瞳の所為です。",["https://youtu.be/l9zQJUoEIu8"],970,[],0],
@@ -10328,6 +10328,13 @@
   [15849,"︐","U+FF0C",["https://nicovideo.jp/watch/sm47167934","https://youtu.be/ICrhFqI1e8U"],35,[8,10,13],0],
   [15850,"頸椎","ごまおかき",["https://youtu.be/h4dZzU4wT28"],247,[18],0],
   [15856,"虚無感 使嗾REMIX","ジョン・ドウ",["https://youtu.be/fZ16YnZxZWI"],453,[],0],
-  [15861,"abj","芹沼",["https://nicovideo.jp/watch/sm38675374"],0,[10],0]
+  [15857,"終点です。","全て海流の所為です。",["https://youtu.be/mllwiUkeZaw"],17,[20],0],
+  [15861,"abj","芹沼",["https://nicovideo.jp/watch/sm38675374"],0,[10],0],
+  [15863,"谺","Karaz",["https://youtu.be/jfM6FMi951I"],0,[],0],
+  [15864,"ニモニカ","一部はあなたの形象です。",[],0,[],1],
+  [15865,"地下睨み【shorts.】","一部はあなたの形象です。",[],0,[],1],
+  [15867,"星寒化、陽降り彗の元。","曖昧置き場",["https://youtu.be/piKVynW_FuQ"],0,[],0],
+  [15868,"ノウナイディスコ[short]","曖昧置き場",["https://youtu.be/243oXgy5tpk"],0,[],0],
+  [15870,"evening.","霄を慕いていたのに",["https://youtu.be/iVgfQNp7JdQ"],0,[],0]
 ]
 }
